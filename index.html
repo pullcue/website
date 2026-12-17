@@ -60,21 +60,30 @@
       </dl>
     </section>
 
-    <section aria-labelledby="running-heading">
-      <h2 id="running-heading">Running PullCue</h2>
+    <section aria-labelledby="hosting-heading">
+      <h2 id="hosting-heading">Runs in your environment</h2>
       <div class="prose">
-        <p>PullCue is a single Go service. It is distributed as a static binary, container image, operating-system package, and a Helm chart. It is primarily designed to be self-hosted on Kubernetes, but can run on any Linux system.</p>
+        <p>There is no PullCue service to sign up for. You run it yourself, on your own Kubernetes cluster, container host or Linux server, and you register your own GitHub App and Slack App for it. Nobody else is part of the deal.</p>
       </div>
-      <h3>Simplified installation overview</h3>
-      <ol class="setup-list">
-        <li><span>Run the service as a Linux application or using the container image.</span></li>
-        <li><span>Give the service an Internet-reachable hostname and port.</span></li>
-        <li><span>Visit the setup wizard at <code>https://your-pullcue-service.example.com/setup</code>.</span></li>
-        <li><span>The wizard helps create a GitHub App for a personal account, organisation, or enterprise.</span></li>
-        <li><span>The wizard helps create a Slack App for the Slack workspace.</span></li>
-        <li><span>Restart PullCue. In Slack, link GitHub and configure the repositories PullCue should watch.</span></li>
-      </ol>
-      <p class="detail-link">All the details are in the <a href="/docs/installation/">installation guide</a>.</p>
+      <dl class="feature-list">
+        <div>
+          <dt>Your data stays with you</dt>
+          <dd>Pull request activity, account links and channel rules are kept in your deployment. No third party sees which pull requests your teams are working on.</dd>
+        </div>
+        <div>
+          <dt>Your credentials stay with you</dt>
+          <dd>The GitHub and Slack apps belong to you, and their keys live in your own secret store. PullCue never writes them anywhere, and no outside service holds a token to your organization.</dd>
+        </div>
+        <div>
+          <dt>Small permissions, small surface</dt>
+          <dd>The GitHub App asks for read-only access and never for your code. Slack is reached over an outbound connection, so the only thing you expose is the webhook endpoint GitHub calls.</dd>
+        </div>
+        <div>
+          <dt>One small service</dt>
+          <dd>A single static binary with an embedded database file. No external database, queue or cache to run, and no paid GitHub or Slack plan needed. It works with GitHub Enterprise Server too.</dd>
+        </div>
+      </dl>
+      <p class="detail-link">Ready to set it up? Read the <a href="/docs/installation/">installation guide</a>.</p>
     </section>
   </main>
 

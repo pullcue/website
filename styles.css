@@ -177,6 +177,8 @@ code {
 
 .prose p { margin: 0 0 1rem; }
 
+.prose + .feature-list { margin-top: 1.75rem; }
+
 .setup-list {
   max-width: 45rem;
   margin: 2rem 0 0;
