@@ -1,6 +1,6 @@
 # pullcue.dev
 
-The Pull Cue website. The home page is hand-written. The documentation is rendered from the markdown in [pullcue/pullcue](https://github.com/pullcue/pullcue)'s `docs/` folder.
+The PullCue website. The home page is hand-written. The documentation is rendered from the markdown in [pullcue/pullcue](https://github.com/pullcue/pullcue)'s `docs/` folder.
 
 - `index.html`, `styles.css`, `docs.css`, `assets/`: hand-written, copied as they are
 - `templates/docs.html`: the shell of every documentation page
