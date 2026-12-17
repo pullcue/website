@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="77 74 592 592" role="img" aria-labelledby="title">
+  <title id="title">PullCue</title>
+  <rect x="77" y="74" width="592" height="592" rx="76" fill="#1F1B2D"/>
+  <path d="M273.5 232.5V514.5M273.5 389H376L483.5 274.5" fill="none" stroke="#FDF2E5" stroke-width="49" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="273.5" cy="232.5" r="58" fill="#FDF2E5"/>
+  <circle cx="273.5" cy="514.5" r="57.5" fill="#FDF2E5"/>
+  <circle cx="483.5" cy="274.5" r="62" fill="#FD6B44"/>
+</svg>

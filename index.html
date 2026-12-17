@@ -1,12 +1,88 @@
-<html>
-    <head>
-        <title>
-            Pull Cue
-        </title>
-    </head>
-    <body>
-        <h1>
-            Pull Cue
-        </h1>
-        </body>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PullCue watches pull requests on GitHub and sends useful notifications to Slack.">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>PullCue — GitHub pull request notifications for Slack</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="page header-inner">
+      <a class="brand" href="/" aria-label="PullCue home">
+        <img src="/assets/icon.svg" alt="">
+        <span>PullCue</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="https://github.com/pullcue/pullcue/blob/main/docs/features.md">Features</a>
+        <a href="https://github.com/pullcue/pullcue/blob/main/docs/install.md">Install</a>
+        <a href="https://github.com/pullcue/pullcue">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h1>GitHub pull request notifications for Slack.</h1>
+      <p>PullCue watches pull requests on GitHub and tells people in Slack when something needs their attention.</p>
+      <p>It is open source and self-hosted. You connect a GitHub App and a Slack App, then choose which notifications each person or channel should receive.</p>
+      <div class="links">
+        <a class="primary" href="https://github.com/pullcue/pullcue/blob/main/docs/install.md">Installation Instructions</a>
+        <a class="github-link" href="https://github.com/pullcue/pullcue">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.64 0 8.13c0 3.59 2.29 6.64 5.47 7.71.4.08.55-.18.55-.39 0-.19-.01-.83-.01-1.51-2.01.38-2.53-.5-2.69-.96-.09-.23-.48-.96-.82-1.15-.28-.15-.68-.53-.01-.54.63-.01 1.08.59 1.23.83.72 1.23 1.87.88 2.33.67.07-.53.28-.88.51-1.08-1.78-.21-3.64-.91-3.64-4.02 0-.89.31-1.62.82-2.19-.08-.21-.36-1.04.08-2.16 0 0 .67-.22 2.2.84A7.5 7.5 0 0 1 8 3.9a7.5 7.5 0 0 1 2 .27c1.53-1.06 2.2-.84 2.2-.84.44 1.12.16 1.95.08 2.16.51.57.82 1.3.82 2.19 0 3.12-1.87 3.81-3.65 4.02.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.47.55.39A8.13 8.13 0 0 0 16 8.13C16 3.64 12.42 0 8 0Z"/></svg>
+          <span>Source on GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="features-heading">
+      <h2 id="features-heading">What it does</h2>
+      <dl class="feature-list">
+        <div>
+          <dt>Personal notifications</dt>
+          <dd>PR authors can receive a direct message when reviews are complete, required checks fail, or a workflow fails after merge.</dd>
+        </div>
+        <div>
+          <dt>Channel notifications</dt>
+          <dd>Channels can follow pull requests by repository, requested GitHub team, and labels. Approval, merge, and close updates stay with the original message.</dd>
+        </div>
+        <div>
+          <dt>Verified account links</dt>
+          <dd><code>/pullcue connect</code> links Slack and GitHub through GitHub OAuth. PullCue does not try to match people by email address.</dd>
+        </div>
+        <div>
+          <dt>Reliable delivery</dt>
+          <dd>Repeated webhooks and restarts do not create duplicate messages. PullCue catches up on notifications that became due while it was offline.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="running-heading">
+      <h2 id="running-heading">Running PullCue</h2>
+      <div class="prose">
+        <p>PullCue is a single Go service. It is distributed as a static binary, container image, operating-system package, and a Helm chart. It is primarily designed to be self-hosted on Kubernetes, but can run on any Linux system.</p>
+      </div>
+      <h3>Simplified installation overview</h3>
+      <ol class="setup-list">
+        <li><span>Run the service as a Linux application or using the container image.</span></li>
+        <li><span>Give the service an Internet-reachable hostname and port.</span></li>
+        <li><span>Visit the setup wizard at <code>https://your-pullcue-service.example.com/setup</code>.</span></li>
+        <li><span>The wizard helps create a GitHub App for a personal account, organisation, or enterprise.</span></li>
+        <li><span>The wizard helps create a Slack App for the Slack workspace.</span></li>
+        <li><span>Restart PullCue. In Slack, link GitHub and configure the repositories PullCue should watch.</span></li>
+      </ol>
+      <p class="detail-link">All the details are in the <a href="https://github.com/pullcue/pullcue/blob/main/docs/install.md">installation guide</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page footer-inner">
+      <p>PullCue is licensed under AGPL-3.0.</p>
+      <p><a href="mailto:support@pullcue.dev">support@pullcue.dev</a></p>
+    </div>
+  </footer>
+</body>
 </html>
