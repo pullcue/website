@@ -1,0 +1,32 @@
+# What the build copies and generates. See build/main.go.
+
+# Hand-written files and folders, copied to the output as they are.
+static:
+  - index.html
+  - styles.css
+  - docs.css
+  - assets
+  - CNAME
+
+# Links in the docs that point outside the sections below go here.
+source_url: https://github.com/pullcue/pullcue/blob/main/docs
+
+# Each section is a folder of pullcue/pullcue's docs/, published at /<path>/.
+# Pages are listed in sidebar order, in groups. A page is a file name without .md.
+sections:
+  - title: Install
+    source: installation
+    path: docs/installation
+    groups:
+      - title: Overview
+        pages: [index]
+      - title: Deploy
+        pages: [kubernetes, container, standalone]
+      - title: Create the apps
+        pages: [github-app, github-app-manual, slack-app]
+      - title: Store the secrets
+        pages: [secrets, secrets-kubectl, secrets-doppler, secrets-env-file]
+      - title: Finish
+        pages: [verify]
+      - title: Reference
+        pages: [network, configuration, troubleshooting, maintenance]

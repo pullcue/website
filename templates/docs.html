@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f3eb">
+  <title>{{.Title}} · PullCue</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/docs.css">
+</head>
+<body class="docs">
+  <header>
+    <div class="page header-inner">
+      <a class="brand" href="/" aria-label="PullCue home">
+        <img src="/assets/icon.svg" alt="">
+        <span>PullCue</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="https://github.com/pullcue/pullcue/blob/main/docs/features.md">Features</a>
+        <a href="/docs/installation/" aria-current="page">Install</a>
+        <a href="https://github.com/pullcue/pullcue">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page docs-layout">
+    <details class="docs-nav" open>
+      <summary>{{.Section}} guide</summary>
+      <nav aria-label="{{.Section}} guide">
+        {{- range .Nav}}
+        <h2>{{.Title}}</h2>
+        <ul>
+          {{- range .Items}}
+          <li><a href="{{.URL}}"{{if .Current}} aria-current="page"{{end}}>{{.Title}}</a></li>
+          {{- end}}
+        </ul>
+        {{- end}}
+      </nav>
+    </details>
+
+    <main class="docs-content">
+      <article class="markdown">
+{{.Content}}
+      </article>
+
+      <nav class="pager" aria-label="Previous and next page">
+        {{- with .Prev}}
+        <a class="prev" href="{{.URL}}"><small>Previous</small>{{.Title}}</a>
+        {{- end}}
+        {{- with .Next}}
+        <a class="next" href="{{.URL}}"><small>Next</small>{{.Title}}</a>
+        {{- end}}
+      </nav>
+      <p class="edit-link"><a href="{{.EditURL}}">Edit this page on GitHub</a></p>
+    </main>
+  </div>
+
+  <footer>
+    <div class="page footer-inner">
+      <p>PullCue is licensed under AGPL-3.0.</p>
+      <p><a href="mailto:support@pullcue.dev">support@pullcue.dev</a></p>
+    </div>
+  </footer>
+  <script>
+    // Keep the guide open on wide screens and folded on narrow ones.
+    const nav = document.querySelector('.docs-nav');
+    const wide = matchMedia('(min-width: 48rem)');
+    const sync = () => { nav.open = wide.matches; };
+    wide.addEventListener('change', sync);
+    sync();
+  </script>
+</body>
+</html>
