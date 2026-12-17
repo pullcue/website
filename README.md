@@ -25,3 +25,7 @@ Then open http://localhost:8000. The build warns about docs pages that `site.yam
 ## Copyright
 
 This website is not open source, and is Copyright 2016 Nick Clifford
+
+## Licence
+
+This repository is not open source. See [COPYRIGHT](COPYRIGHT). The PullCue software, and the documentation this site renders from pullcue/pullcue, are licensed under AGPL-3.0 in that repository.
