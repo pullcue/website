@@ -21,7 +21,7 @@ sections:
       - title: Overview
         pages: [index]
       - title: Deploy
-        pages: [kubernetes, container, standalone]
+        pages: [kubernetes, container, standalone, firestore]
       - title: Create the apps
         pages: [github-app, github-app-manual, slack-app]
       - title: Store the secrets
