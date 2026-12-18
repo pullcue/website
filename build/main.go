@@ -34,6 +34,7 @@ import (
 
 type config struct {
 	Static    []string  `yaml:"static"`
+	Flatten   []string  `yaml:"flatten_assets"`
 	SourceURL string    `yaml:"source_url"`
 	Sections  []section `yaml:"sections"`
 }
@@ -135,7 +136,7 @@ func main() {
 	}
 	// pullcue/pullcue is the one source of the logos and icons, so a file
 	// there must not also be in this repository's assets/.
-	if err := copyShared(*assets, filepath.Join(*out, "assets")); err != nil {
+	if err := copyShared(*assets, filepath.Join(*out, "assets"), cfg.Flatten); err != nil {
 		log.Fatal(err)
 	}
 
@@ -425,8 +426,9 @@ func (g *gitHubIDs) Generate(value []byte, kind ast.NodeKind) []byte {
 func (g *gitHubIDs) Put(value []byte) { g.seen[string(value)]++ }
 
 // copyShared copies pullcue/pullcue's assets folder, and fails if a file in
-// it is already in the output.
-func copyShared(src, dst string) error {
+// it is already in the output. Files in the flatten folders are copied
+// without their folder.
+func copyShared(src, dst string, flatten []string) error {
 	if _, err := os.Stat(src); err != nil {
 		return fmt.Errorf("pullcue/pullcue's assets: %w", err)
 	}
@@ -435,8 +437,11 @@ func copyShared(src, dst string) error {
 			return err
 		}
 		rel, _ := filepath.Rel(src, p)
+		if dir, file, ok := strings.Cut(filepath.ToSlash(rel), "/"); ok && slices.Contains(flatten, dir) {
+			rel = filepath.FromSlash(file)
+		}
 		if _, err := os.Stat(filepath.Join(dst, rel)); err == nil {
-			return fmt.Errorf("assets/%s is in both repositories; keep only pullcue/pullcue's", filepath.ToSlash(rel))
+			return fmt.Errorf("assets/%s comes from two places; keep one copy, in pullcue/pullcue", filepath.ToSlash(rel))
 		}
 		return copyPath(p, filepath.Join(dst, rel))
 	})

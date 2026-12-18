@@ -7,6 +7,11 @@ static:
   - docs.css
   - CNAME
 
+# pullcue/pullcue's assets/ is published at /assets/. Files in these folders
+# of it go straight into /assets/, without the folder, so the addresses that
+# PullCue's Slack messages link to stay the same.
+flatten_assets: [slackicons]
+
 # Links in the docs that point outside the sections below go here.
 source_url: https://github.com/pullcue/pullcue/blob/main/docs
 
