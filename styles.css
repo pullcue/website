@@ -77,9 +77,19 @@ main > section {
 }
 
 .intro {
-  max-width: 44rem;
+  display: flow-root;
   padding-top: 5rem;
   padding-bottom: 5rem;
+}
+
+.screenshot {
+  float: right;
+  width: 22rem;
+  height: auto;
+  margin: 0.3rem 0 1.5rem 3rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 0.6rem 1.8rem rgb(33 29 45 / 0.12);
 }
 
 h1, h2, dt { line-height: 1.2; }
@@ -101,10 +111,13 @@ h1 {
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1.5rem;
   margin-top: 2rem;
 }
+
+.links a { white-space: nowrap; }
 
 .github-link {
   display: inline-flex;
@@ -234,6 +247,7 @@ footer { padding: 2.2rem 0 3rem; }
   .intro { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   h1 { font-size: 2.5rem; }
   .intro p { font-size: 1.08rem; }
+  .screenshot { float: none; display: block; width: 100%; max-width: 24rem; margin: 0 0 2rem; }
   .feature-list { grid-template-columns: 1fr; }
   .links, .footer-inner { align-items: flex-start; flex-direction: column; }
 }
