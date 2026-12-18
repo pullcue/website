@@ -25,11 +25,13 @@ sections:
       - title: Overview
         pages: [index]
       - title: Deploy
-        pages: [kubernetes, container, standalone, firestore]
+        pages: [kubernetes, container, standalone]
+      - title: Data store
+        pages: [datastore, datastore-file, datastore-firestore]
       - title: Create the apps
         pages: [github-app, github-app-manual, slack-app]
       - title: Store the secrets
-        pages: [secrets, secrets-kubectl, secrets-doppler, secrets-env-file]
+        pages: [secrets, secrets-kubectl, secrets-doppler, secrets-env-file, secrets-other]
       - title: Finish
         pages: [verify]
       - title: Reference
