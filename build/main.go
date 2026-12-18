@@ -9,6 +9,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"html/template"
@@ -39,16 +40,24 @@ type config struct {
 	Sections  []section `yaml:"sections"`
 }
 
+// section is a docs folder that the site publishes. site.yaml gives Source
+// and Path; Title and Groups come from pullcue/pullcue's docs/nav.json.
 type section struct {
-	Title  string  `yaml:"title"`
-	Source string  `yaml:"source"`
-	Path   string  `yaml:"path"`
-	Groups []group `yaml:"groups"`
+	Source string `yaml:"source"`
+	Path   string `yaml:"path"`
+	Title  string
+	Groups []group
+}
+
+// navSection is one folder's entry in docs/nav.json.
+type navSection struct {
+	Title  string  `json:"title"`
+	Groups []group `json:"groups"`
 }
 
 type group struct {
-	Title string   `yaml:"title"`
-	Pages []string `yaml:"pages"`
+	Title string   `json:"title"`
+	Pages []string `json:"pages"`
 }
 
 // page is one markdown file and what is rendered from it.
@@ -121,6 +130,9 @@ func main() {
 	if err := yaml.Unmarshal(raw, &cfg); err != nil {
 		log.Fatalf("site.yaml: %v", err)
 	}
+	if err := readNav(*docs, cfg.Sections); err != nil {
+		log.Fatal(err)
+	}
 	tmpl, err := template.ParseFiles(filepath.Join(*root, "templates", "docs.html"))
 	if err != nil {
 		log.Fatal(err)
@@ -157,7 +169,7 @@ func main() {
 				listed[name] = true
 			}
 		}
-		// Pages in the folder that site.yaml does not list still get built,
+		// Pages in the folder that nav.json does not list still get built,
 		// in a group at the end, so a new doc is never missing from the site.
 		files, err := filepath.Glob(filepath.Join(*docs, s.Source, "*.md"))
 		if err != nil {
@@ -167,7 +179,7 @@ func main() {
 		for _, f := range files {
 			name := strings.TrimSuffix(filepath.Base(f), ".md")
 			if !listed[name] {
-				warn("%s/%s.md is not in site.yaml; adding it under More", s.Source, name)
+				warn("%s/%s.md is not in docs/nav.json; adding it under More", s.Source, name)
 				extra = append(extra, name)
 			}
 		}
@@ -184,7 +196,7 @@ func main() {
 				key := path.Join(s.Source, name+".md")
 				src, err := os.ReadFile(filepath.Join(*docs, filepath.FromSlash(key)))
 				if err != nil {
-					log.Fatalf("site.yaml lists %s: %v", key, err)
+					log.Fatalf("docs/nav.json lists %s: %v", key, err)
 				}
 				ctx := parser.NewContext(parser.WithIDs(newGitHubIDs()))
 				doc := md.Parser().Parse(text.NewReader(src), parser.WithContext(ctx))
@@ -250,6 +262,37 @@ func main() {
 	if *strict && warnings > 0 {
 		os.Exit(1)
 	}
+}
+
+// readNav fills in each section's title and groups from docs/nav.json in the
+// docs folder. A folder that site.yaml publishes must have an entry there.
+func readNav(docs string, sections []section) error {
+	raw, err := os.ReadFile(filepath.Join(docs, "nav.json"))
+	if err != nil {
+		return err
+	}
+	var nav map[string]navSection
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&nav); err != nil {
+		return fmt.Errorf("docs/nav.json: %w", err)
+	}
+	published := map[string]bool{}
+	for i := range sections {
+		s := &sections[i]
+		n, ok := nav[s.Source]
+		if !ok {
+			return fmt.Errorf("site.yaml publishes %s, but docs/nav.json has no entry for it", s.Source)
+		}
+		s.Title, s.Groups = n.Title, n.Groups
+		published[s.Source] = true
+	}
+	for folder := range nav {
+		if !published[folder] {
+			warn("docs/nav.json has %s, which site.yaml does not publish", folder)
+		}
+	}
+	return nil
 }
 
 // headings returns the page's title, its first level-one heading, and the

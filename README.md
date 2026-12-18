@@ -5,7 +5,8 @@ The PullCue website. The home page is hand-written. The documentation is rendere
 - `index.html`, `styles.css`, `docs.css`: hand-written, copied as they are
 - `/assets/`: the logos, favicons and the icons in PullCue's Slack messages, copied by the build from pullcue/pullcue's `assets/`. Keep them there, not here.
 - `templates/docs.html`: the shell of every documentation page
-- `site.yaml`: what gets copied, and which docs folders are published, in what order
+- `site.yaml`: what gets copied, and which docs folders are published, at which paths
+- pullcue/pullcue's `docs/nav.json`: each published folder's title, and its pages in sidebar order, in groups. A new docs page needs no change here.
 - `build/`: the generator
 
 ## Build locally
@@ -17,7 +18,7 @@ go run ./build -docs ../pullcue/docs -assets ../pullcue/assets -out site
 python3 -m http.server -d site
 ```
 
-Then open http://localhost:8000. The build warns about docs pages that `site.yaml` doesn't list and about links to missing anchors.
+Then open http://localhost:8000. The build warns about docs pages that `docs/nav.json` doesn't list and about links to missing anchors.
 
 ## Deploy
 

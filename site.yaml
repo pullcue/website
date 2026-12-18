@@ -15,37 +15,11 @@ flatten_assets: [slackicons]
 # Links in the docs that point outside the sections below go here.
 source_url: https://github.com/pullcue/pullcue/blob/main/docs
 
-# Each section is a folder of pullcue/pullcue's docs/, published at /<path>/.
-# Pages are listed in sidebar order, in groups. A page is a file name without .md.
+# The docs folders of pullcue/pullcue that are published, in this order, and
+# the path each is published at. Each folder's title, groups and page order
+# come from docs/nav.json in pullcue/pullcue.
 sections:
-  - title: Install guide
-    source: installation
+  - source: installation
     path: docs/installation
-    groups:
-      - title: Overview
-        pages: [index]
-      - title: Deploy
-        pages: [kubernetes, container, standalone]
-      - title: Data store
-        pages: [datastore, datastore-file, datastore-firestore]
-      - title: Create the apps
-        pages: [github-app, github-app-manual, slack-app]
-      - title: Store the secrets
-        pages: [secrets, secrets-kubectl, secrets-doppler, secrets-env-file, secrets-other]
-      - title: Finish
-        pages: [verify]
-      - title: Reference
-        pages: [network, configuration, troubleshooting, maintenance]
-
-  - title: User guide
-    source: usage
+  - source: usage
     path: docs/usage
-    groups:
-      - title: Overview
-        pages: [index]
-      - title: Your pull requests
-        pages: [connect, personal-notifications, subscriptions]
-      - title: Channels
-        pages: [channels]
-      - title: Reference
-        pages: [commands, troubleshooting]
