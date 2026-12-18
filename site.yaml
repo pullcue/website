@@ -14,7 +14,7 @@ source_url: https://github.com/pullcue/pullcue/blob/main/docs
 # Each section is a folder of pullcue/pullcue's docs/, published at /<path>/.
 # Pages are listed in sidebar order, in groups. A page is a file name without .md.
 sections:
-  - title: Install
+  - title: Install guide
     source: installation
     path: docs/installation
     groups:
@@ -30,3 +30,16 @@ sections:
         pages: [verify]
       - title: Reference
         pages: [network, configuration, troubleshooting, maintenance]
+
+  - title: User guide
+    source: usage
+    path: docs/usage
+    groups:
+      - title: Overview
+        pages: [index]
+      - title: Your pull requests
+        pages: [connect, personal-notifications, subscriptions]
+      - title: Channels
+        pages: [channels]
+      - title: Reference
+        pages: [commands, troubleshooting]

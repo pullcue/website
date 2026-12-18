@@ -127,6 +127,20 @@ h1 {
   text-decoration: none;
 }
 
+.secondary {
+  display: inline-block;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.25rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.secondary:hover {
+  border-color: var(--accent-dark);
+  color: var(--accent-dark);
+}
+
 .primary:hover {
   background: var(--accent-dark);
   border-color: var(--accent-dark);
@@ -216,7 +230,6 @@ footer { padding: 2.2rem 0 3rem; }
   .page { width: min(100% - 2rem, 58rem); }
   .header-inner { min-height: 4rem; }
   nav { gap: 1rem; }
-  nav a:first-child { display: none; }
   main > section { padding: 3rem 0; }
   .intro { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   h1 { font-size: 2.5rem; }

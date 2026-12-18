@@ -17,8 +17,8 @@
         <span>PullCue</span>
       </a>
       <nav aria-label="Main navigation">
-        <a href="https://github.com/pullcue/pullcue/blob/main/docs/features.md">Features</a>
-        <a href="/docs/installation/" aria-current="page">Install</a>
+        <a href="/docs/usage/"{{if eq .SectionPath "docs/usage"}} aria-current="page"{{end}}>User guide</a>
+        <a href="/docs/installation/"{{if eq .SectionPath "docs/installation"}} aria-current="page"{{end}}>Install</a>
         <a href="https://github.com/pullcue/pullcue">GitHub</a>
       </nav>
     </div>
@@ -26,8 +26,8 @@
 
   <div class="page docs-layout">
     <details class="docs-nav" open>
-      <summary>{{.Section}} guide</summary>
-      <nav aria-label="{{.Section}} guide">
+      <summary>{{.Section}}</summary>
+      <nav aria-label="{{.Section}}">
         {{- range .Nav}}
         <h2>{{.Title}}</h2>
         <ul>

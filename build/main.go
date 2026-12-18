@@ -83,13 +83,14 @@ type navGroup struct {
 }
 
 type pageData struct {
-	Title   string
-	Section string
-	Nav     []navGroup
-	Content template.HTML
-	Prev    *navItem
-	Next    *navItem
-	EditURL string
+	Title       string
+	Section     string
+	SectionPath string
+	Nav         []navGroup
+	Content     template.HTML
+	Prev        *navItem
+	Next        *navItem
+	EditURL     string
 }
 
 var warnings int
@@ -160,6 +161,11 @@ func main() {
 				extra = append(extra, name)
 			}
 		}
+		// Everything in the folder that is not markdown, such as images/, is
+		// copied next to the pages.
+		if err := copyAssets(filepath.Join(*docs, s.Source), filepath.Join(*out, filepath.FromSlash(s.Path))); err != nil {
+			log.Fatal(err)
+		}
 		if len(extra) > 0 {
 			s.Groups = append(s.Groups, group{Title: "More", Pages: extra})
 		}
@@ -184,7 +190,8 @@ func main() {
 	}
 
 	for _, p := range order {
-		rewriteLinks(p, pages, cfg.SourceURL)
+		dropComments(p.doc)
+		rewriteLinks(p, pages, cfg.Sections, cfg.SourceURL)
 		var buf bytes.Buffer
 		if err := md.Renderer().Render(&buf, p.src, p.doc); err != nil {
 			log.Fatalf("%s: %v", p.key, err)
@@ -194,10 +201,11 @@ func main() {
 
 	for i, p := range order {
 		data := pageData{
-			Title:   p.title,
-			Section: p.section.Title,
-			Content: p.html,
-			EditURL: cfg.SourceURL + "/" + p.key,
+			Title:       p.title,
+			Section:     p.section.Title,
+			SectionPath: p.section.Path,
+			Content:     p.html,
+			EditURL:     cfg.SourceURL + "/" + p.key,
 		}
 		for _, g := range p.section.Groups {
 			ng := navGroup{Title: g.Title}
@@ -281,10 +289,17 @@ func plainText(n ast.Node, src []byte) string {
 
 // rewriteLinks points links to other markdown files at their pages on the
 // site, or at GitHub when they are not part of it, and checks anchors.
-func rewriteLinks(p *page, pages map[string]*page, sourceURL string) {
+func rewriteLinks(p *page, pages map[string]*page, sections []section, sourceURL string) {
 	ast.Walk(p.doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
+		if !entering {
+			return ast.WalkContinue, nil
+		}
+		if img, ok := n.(*ast.Image); ok {
+			img.Destination = []byte(assetURL(p, string(img.Destination), sections, sourceURL))
+			return ast.WalkContinue, nil
+		}
 		l, ok := n.(*ast.Link)
-		if !ok || !entering {
+		if !ok {
 			return ast.WalkContinue, nil
 		}
 		dest := string(l.Destination)
@@ -308,6 +323,8 @@ func rewriteLinks(p *page, pages map[string]*page, sourceURL string) {
 				warn("%s: link to missing anchor %s#%s", p.key, target, u.Fragment)
 			}
 			l.Destination = []byte(q.url() + frag)
+		} else if !strings.HasSuffix(target, ".md") {
+			l.Destination = []byte(assetURL(p, dest, sections, sourceURL))
 		} else {
 			if strings.HasPrefix(target, "../") {
 				warn("%s: link %s leaves the docs folder", p.key, dest)
@@ -315,6 +332,59 @@ func rewriteLinks(p *page, pages map[string]*page, sourceURL string) {
 			l.Destination = []byte(sourceURL + "/" + target + frag)
 		}
 		return ast.WalkContinue, nil
+	})
+}
+
+// assetURL gives the address of a file, such as an image, that a page links
+// to: its copy on the site when it is in a published folder, or GitHub.
+func assetURL(p *page, dest string, sections []section, sourceURL string) string {
+	u, err := url.Parse(dest)
+	if err != nil || u.Scheme != "" || u.Host != "" || strings.HasPrefix(u.Path, "/") || u.Path == "" {
+		return dest
+	}
+	target := path.Clean(path.Join(path.Dir(p.key), u.Path))
+	for _, s := range sections {
+		if rel, ok := strings.CutPrefix(target, s.Source+"/"); ok {
+			return "/" + s.Path + "/" + rel
+		}
+	}
+	return sourceURL + "/" + target + "?raw=true"
+}
+
+// dropComments removes HTML comments, such as notes for whoever adds the
+// screenshots, so that nothing of them reaches the page.
+func dropComments(doc ast.Node) {
+	var drop []ast.Node
+	ast.Walk(doc, func(n ast.Node, entering bool) (ast.WalkStatus, error) {
+		if !entering {
+			return ast.WalkContinue, nil
+		}
+		if b, ok := n.(*ast.HTMLBlock); ok && b.HTMLBlockType == ast.HTMLBlockType2 {
+			drop = append(drop, n)
+		}
+		return ast.WalkContinue, nil
+	})
+	for _, n := range drop {
+		n.Parent().RemoveChild(n.Parent(), n)
+	}
+}
+
+// copyAssets copies the files in a docs folder that are not markdown.
+func copyAssets(src, dst string) error {
+	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || strings.HasSuffix(d.Name(), ".md") || d.Name() == ".DS_Store" {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		target := filepath.Join(dst, rel)
+		b, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		if err := os.MkdirAll(filepath.Dir(target), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(target, b, 0o644)
 	})
 }
 
