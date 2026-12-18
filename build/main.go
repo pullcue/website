@@ -1,7 +1,10 @@
 // Command build generates the website: it copies the hand-written files and
 // renders the documentation sections from pullcue/pullcue's markdown.
 //
-//	go run ./build -docs ../pullcue/docs -out site
+// The logos and icons are pullcue/pullcue's too: its assets/ folder is
+// copied to /assets/, next to the few files only the site has.
+//
+//	go run ./build -docs ../pullcue/docs -assets ../pullcue/assets -out site
 package main
 
 import (
@@ -103,6 +106,7 @@ func warn(format string, args ...any) {
 func main() {
 	root := flag.String("root", ".", "the website repository")
 	docs := flag.String("docs", "../pullcue/docs", "pullcue/pullcue's docs folder")
+	assets := flag.String("assets", "../pullcue/assets", "pullcue/pullcue's assets folder, with the logos and icons")
 	out := flag.String("out", "site", "where to write the site")
 	strict := flag.Bool("strict", false, "fail if there are warnings")
 	flag.Parse()
@@ -128,6 +132,11 @@ func main() {
 		if err := copyPath(filepath.Join(*root, s), filepath.Join(*out, s)); err != nil {
 			log.Fatal(err)
 		}
+	}
+	// pullcue/pullcue is the one source of the logos and icons, so a file
+	// there must not also be in this repository's assets/.
+	if err := copyShared(*assets, filepath.Join(*out, "assets")); err != nil {
+		log.Fatal(err)
 	}
 
 	md := goldmark.New(
@@ -414,6 +423,24 @@ func (g *gitHubIDs) Generate(value []byte, kind ast.NodeKind) []byte {
 }
 
 func (g *gitHubIDs) Put(value []byte) { g.seen[string(value)]++ }
+
+// copyShared copies pullcue/pullcue's assets folder, and fails if a file in
+// it is already in the output.
+func copyShared(src, dst string) error {
+	if _, err := os.Stat(src); err != nil {
+		return fmt.Errorf("pullcue/pullcue's assets: %w", err)
+	}
+	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || d.Name() == ".DS_Store" {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		if _, err := os.Stat(filepath.Join(dst, rel)); err == nil {
+			return fmt.Errorf("assets/%s is in both repositories; keep only pullcue/pullcue's", filepath.ToSlash(rel))
+		}
+		return copyPath(p, filepath.Join(dst, rel))
+	})
+}
 
 func copyPath(src, dst string) error {
 	return filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {

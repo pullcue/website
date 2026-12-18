@@ -5,7 +5,6 @@ static:
   - index.html
   - styles.css
   - docs.css
-  - assets
   - CNAME
 
 # Links in the docs that point outside the sections below go here.

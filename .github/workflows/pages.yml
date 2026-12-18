@@ -28,7 +28,9 @@ jobs:
         with:
           repository: pullcue/pullcue
           path: pullcue
-          sparse-checkout: docs
+          sparse-checkout: |
+            docs
+            assets
           # Only while pullcue/pullcue is private: a fine-grained token with
           # read access to its contents. Remove this line once it is public.
           token: ${{ secrets.PULLCUE_DOCS_TOKEN }}
@@ -37,7 +39,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - run: go run ./build -docs pullcue/docs -out site
+      - run: go run ./build -docs pullcue/docs -assets pullcue/assets -out site
 
       - uses: actions/upload-pages-artifact@v3
         with:
